@@ -1,6 +1,6 @@
 # DigiMentor AI
 ### Your Personal Digital Marketing Tutor
-
+**Live Application:** https://digimentor-ai.onrender.com
 ## Project Overview
 DigiMentor AI is an AI-powered learning application designed to help beginners understand digital marketing through guided conversations, practical activities, and interactive quizzes.
 
