@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="DigiMentor AI — Your personal interactive digital marketing tutor.">
+    <title>DigiMentor AI | Learn Digital Marketing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header">
+        <button class="icon-button" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <a class="brand mobile-brand" href="#" id="mobileHome">
+            <span class="brand-symbol">D</span>
+            <span>DigiMentor <span class="brand-ai">AI</span></span>
+        </a>
+        <button class="icon-button" id="mobileSettings" aria-label="Settings">⚙</button>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand-area">
+            <a class="brand" href="#" id="brandHome">
+                <span class="brand-symbol">D</span>
+                <span>DigiMentor <span class="brand-ai">AI</span></span>
+            </a>
+            <p class="brand-caption">YOUR LEARNING COMPANION</p>
+        </div>
+
+        <div class="sidebar-scroll">
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <button class="nav-item active" id="homeNav">
+                    <span class="nav-icon">⌂</span><span>Overview</span>
+                </button>
+                <button class="nav-item" id="libraryNav">
+                    <span class="nav-icon">▤</span><span>Learning library</span>
+                </button>
+                <button class="nav-item" id="activityNav">
+                    <span class="nav-icon">◷</span><span>My activity</span>
+                </button>
+            </nav>
+
+            <p class="nav-label section-nav-label">LEARNING MODES</p>
+
+            <nav class="navigation">
+                <button class="nav-item" data-mode="learn">
+                    <span class="nav-icon">◎</span><span>Learn</span>
+                </button>
+                <button class="nav-item" data-mode="practice">
+                    <span class="nav-icon">✎</span><span>Practice</span>
+                </button>
+                <button class="nav-item" data-mode="quiz">
+                    <span class="nav-icon">◇</span><span>Quiz</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item settings-nav" id="openSettings">
+                <span class="nav-icon">⚙</span><span>Settings</span>
+            </button>
+
+            <div class="sidebar-profile">
+                <button class="profile-main" id="profileEdit" type="button" aria-label="Edit learner profile">
+                    <span class="profile-avatar">L</span>
+                    <span class="profile-details">
+                        <strong id="profileName">My learning space</strong>
+                        <span>Digital Marketing Student</span>
+                    </span>
+                    <span class="profile-status"></span>
+                </button>
+                <button class="logout-button" id="logoutButton" type="button">
+                    <span aria-hidden="true">↪</span> Log out
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- OVERVIEW -->
+        <section class="page-section" id="homePage">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h1>Overview</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="connection-indicator" id="connectionStatus">
+                        <span class="status-dot"></span> Checking AI...
+                    </span>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="welcome-tag">YOUR PERSONAL AI MENTOR</span>
+                    <h2>Learn marketing.<br>Build real-world skills.</h2>
+                    <p>Understand concepts, practise real business scenarios and grow your digital marketing confidence — one step at a time.</p>
+                    <button class="primary-button" id="continueLearning">
+                        Start learning <span>→</span>
+                    </button>
+                </div>
+                <div class="welcome-art" aria-hidden="true">
+                    <div class="art-orbit orbit-one"></div>
+                    <div class="art-orbit orbit-two"></div>
+                    <div class="art-center">D<span>AI</span></div>
+                    <div class="art-float art-float-one">✦</div>
+                    <div class="art-float art-float-two">↗</div>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR LEARNING PATH</p>
+                        <h2>Explore your subjects</h2>
+                        <p class="section-description">Choose a topic to begin or continue building your knowledge.</p>
+                    </div>
+                    <button class="text-button" id="viewAllTopics">View all topics →</button>
+                </div>
+
+                <div class="topic-grid" id="topicGrid">
+
+                    <button class="topic-card" data-topic="Digital Marketing Basics">
+                        <span class="topic-icon topic-violet">◈</span>
+                        <span class="topic-card-content">
+                            <strong>Digital Marketing Basics</strong>
+                            <small>Build your foundation</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="Marketing Fundamentals">
+                        <span class="topic-icon topic-orange">▦</span>
+                        <span class="topic-card-content">
+                            <strong>Marketing Fundamentals</strong>
+                            <small>Understand core principles</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="SEO">
+                        <span class="topic-icon topic-green">⌕</span>
+                        <span class="topic-card-content">
+                            <strong>Search Engine Optimisation</strong>
+                            <small>Improve search visibility</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="Social Media Marketing">
+                        <span class="topic-icon topic-pink">◎</span>
+                        <span class="topic-card-content">
+                            <strong>Social Media Marketing</strong>
+                            <small>Grow audiences and engagement</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="Content Marketing">
+                        <span class="topic-icon topic-blue">▤</span>
+                        <span class="topic-card-content">
+                            <strong>Content Marketing</strong>
+                            <small>Create valuable content</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="Email Marketing">
+                        <span class="topic-icon topic-yellow">✉</span>
+                        <span class="topic-card-content">
+                            <strong>Email Marketing</strong>
+                            <small>Build customer relationships</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="Google Ads">
+                        <span class="topic-icon topic-red">↗</span>
+                        <span class="topic-card-content">
+                            <strong>Google Ads</strong>
+                            <small>Understand paid campaigns</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                    <button class="topic-card" data-topic="Marketing Analytics">
+                        <span class="topic-icon topic-teal">▥</span>
+                        <span class="topic-card-content">
+                            <strong>Marketing Analytics</strong>
+                            <small>Measure marketing performance</small>
+                        </span>
+                        <span class="topic-arrow">→</span>
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">HOW WOULD YOU LIKE TO LEARN?</p>
+                        <h2>Choose your experience</h2>
+                        <p class="section-description">Different ways to understand, apply and test your knowledge.</p>
+                    </div>
+                </div>
+
+                <div class="mode-grid">
+                    <button class="mode-card learn-mode" data-mode="learn">
+                        <span class="mode-symbol">◎</span>
+                        <strong>Learn</strong>
+                        <span>Explore concepts through simple explanations and guided lessons.</span>
+                        <span class="mode-action">Enter classroom →</span>
+                    </button>
+
+                    <button class="mode-card practice-mode" data-mode="practice">
+                        <span class="mode-symbol">✎</span>
+                        <strong>Practice</strong>
+                        <span>Work on realistic marketing tasks and receive helpful feedback.</span>
+                        <span class="mode-action">Start practising →</span>
+                    </button>
+
+                    <button class="mode-card quiz-mode" data-mode="quiz">
+                        <span class="mode-symbol">◇</span>
+                        <strong>Quiz</strong>
+                        <span>Test your understanding with questions and explanations.</span>
+                        <span class="mode-action">Take a quiz →</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h2>Your learning activity</h2>
+                    </div>
+                </div>
+
+                <div class="progress-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">◷</span>
+                        <span class="stat-label">Topics explored</span>
+                        <strong id="topicsCount">0</strong>
+                        <small>Keep discovering</small>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">✎</span>
+                        <span class="stat-label">Practice activities</span>
+                        <strong id="practiceCount">0</strong>
+                        <small>Skills in action</small>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">◇</span>
+                        <span class="stat-label">Quiz questions</span>
+                        <strong id="attemptedCount">0</strong>
+                        <small>Questions attempted</small>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">✓</span>
+                        <span class="stat-label">Correct answers</span>
+                        <strong id="correctCount">0</strong>
+                        <small id="accuracyText">Accuracy: 0%</small>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- CLASSROOM -->
+        <section class="page-section hidden" id="classroomPage">
+            <header class="topbar">
+                <div>
+                    <button class="back-link" id="backToHome">← Back to overview</button>
+                    <p class="eyebrow">YOUR CLASSROOM</p>
+                    <h1>Choose your learning path</h1>
+                    <p class="section-description">Set your learning level and select how you want to learn.</p>
+                </div>
+            </header>
+
+            <div class="selected-topic-banner">
+                <span class="topic-icon topic-violet">◈</span>
+                <div>
+                    <small>SELECTED SUBJECT</small>
+                    <strong id="classroomTopic">Digital Marketing Basics</strong>
+                    <p id="classroomDescription">Build your understanding step by step.</p>
+                </div>
+                <button class="text-button" id="changeTopic">Change topic</button>
+            </div>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 1</p>
+                        <h2>Choose your learning level</h2>
+                        <p class="section-description">Choose the level that matches your current understanding.</p>
+                    </div>
+                </div>
+
+                <div class="level-grid" id="levelGrid">
+                    <button class="level-card selected" data-level="beginner">
+                        <span class="level-number">01</span>
+                        <span class="level-icon">🌱</span>
+                        <strong>Beginner</strong>
+                        <span>Start from the basics with simple explanations and familiar examples.</span>
+                        <span class="selection-indicator">Selected</span>
+                    </button>
+
+                    <button class="level-card" data-level="intermediate">
+                        <span class="level-number">02</span>
+                        <span class="level-icon">🚀</span>
+                        <strong>Intermediate</strong>
+                        <span>Develop your knowledge through strategies and practical applications.</span>
+                        <span class="selection-indicator">Select level</span>
+                    </button>
+
+                    <button class="level-card" data-level="advanced">
+                        <span class="level-number">03</span>
+                        <span class="level-icon">✦</span>
+                        <strong>Advanced</strong>
+                        <span>Explore professional strategies, analysis and optimisation.</span>
+                        <span class="selection-indicator">Select level</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 2</p>
+                        <h2>Choose your learning mode</h2>
+                        <p class="section-description">You can change your learning mode whenever you want.</p>
+                    </div>
+                </div>
+
+                <div class="mode-grid classroom-mode-grid">
+                    <button class="mode-card learn-mode" data-mode="learn">
+                        <span class="mode-symbol">◎</span>
+                        <strong>Learn</strong>
+                        <span>Understand concepts through a guided conversation with your AI mentor.</span>
+                        <span class="mode-action">Start learning →</span>
+                    </button>
+                    <button class="mode-card practice-mode" data-mode="practice">
+                        <span class="mode-symbol">✎</span>
+                        <strong>Practice</strong>
+                        <span>Complete real-world marketing tasks and receive constructive feedback.</span>
+                        <span class="mode-action">Start practice →</span>
+                    </button>
+                    <button class="mode-card quiz-mode" data-mode="quiz">
+                        <span class="mode-symbol">◇</span>
+                        <strong>Quiz</strong>
+                        <span>Answer questions to check your understanding and improve your knowledge.</span>
+                        <span class="mode-action">Start quiz →</span>
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <!-- LEARNING ROOM -->
+        <section class="page-section hidden" id="learningPage">
+            <header class="learning-topbar">
+                <div>
+                    <button class="back-link" id="backToClassroom">← Back to classroom</button>
+                    <p class="eyebrow" id="learningModeLabel">LEARN MODE</p>
+                    <h1 id="learningTitle">Your learning session</h1>
+                    <p class="section-description" id="learningSubtitle">A personal learning experience, guided by AI.</p>
+                </div>
+            </header>
+
+            <div class="learning-layout">
+                <section class="chat-panel">
+                    <div class="chat-header">
+                        <div class="mentor-avatar">D</div>
+                        <div>
+                            <strong>DigiMentor AI</strong>
+                            <span><span class="status-dot"></span> Your personal marketing mentor</span>
+                        </div>
+                        <button class="text-button" id="newSession">New session</button>
+                    </div>
+
+                    <div class="chat-context">
+                        <span id="sideTopic">Digital Marketing Basics</span>
+                        <span class="context-divider">•</span>
+                        <span id="sideLevel">Beginner</span>
+                        <span class="context-divider">•</span>
+                        <span id="sideMode">Learn</span>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation">
+                        <div class="empty-chat">
+                            <div class="empty-chat-icon">✦</div>
+                            <h3>Your learning journey starts here</h3>
+                            <p>Your AI mentor will guide you through this topic.</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-error hidden" id="chatError" role="alert"></div>
+
+                    <div class="chat-composer">
+                        <textarea id="chatInput" rows="2" maxlength="3000"
+                            placeholder="Ask your mentor a question..." aria-label="Your message"></textarea>
+                        <div class="composer-footer">
+                            <span>Press Enter to send · Shift + Enter for a new line</span>
+                            <button class="send-button" id="sendButton">
+                                Send <span>↑</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="session-sidebar">
+                    <div class="session-info-card">
+                        <p class="eyebrow">SESSION OVERVIEW</p>
+                        <h3>Your learning space</h3>
+                        <div class="session-detail">
+                            <span>Subject</span>
+                            <strong id="sessionTopic">Digital Marketing Basics</strong>
+                        </div>
+                        <div class="session-detail">
+                            <span>Level</span>
+                            <strong id="sessionLevel">Beginner</strong>
+                        </div>
+                        <div class="session-detail">
+                            <span>Experience</span>
+                            <strong id="sessionMode">Learn</strong>
+                        </div>
+                    </div>
+
+                    <div class="session-info-card">
+                        <p class="eyebrow">SESSION GUIDANCE</p>
+                        <h3>How it works</h3>
+                        <ul class="guidance-list" id="guidanceList">
+                            <li>Learn one concept at a time.</li>
+                            <li>Ask questions whenever you need.</li>
+                            <li>Take your time to understand.</li>
+                            <li>Your mentor adapts to your progress.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ACTIVITY -->
+        <section class="page-section hidden" id="activityPage">
+            <header class="topbar">
+                <div>
+                    <button class="back-link" id="activityBack">← Back to overview</button>
+                    <p class="eyebrow">YOUR JOURNEY</p>
+                    <h1>My activity</h1>
+                    <p class="section-description">A view of your learning progress on this device.</p>
+                </div>
+            </header>
+
+            <div class="progress-grid activity-stats">
+                <div class="stat-card"><span class="stat-label">Topics explored</span><strong id="activityTopics">0</strong></div>
+                <div class="stat-card"><span class="stat-label">Practice activities</span><strong id="activityPractice">0</strong></div>
+                <div class="stat-card"><span class="stat-label">Quiz attempts</span><strong id="activityAttempts">0</strong></div>
+                <div class="stat-card"><span class="stat-label">Correct answers</span><strong id="activityCorrect">0</strong></div>
+            </div>
+
+            <div class="settings-card activity-history-card">
+                <div class="settings-card-heading">
+                    <h3>Recent learning</h3>
+                    <p>Your recently explored subjects.</p>
+                </div>
+                <div id="activityHistory" class="activity-history">
+                    <p class="empty-state">Your learning activity will appear here.</p>
+                </div>
+                <button class="secondary-button danger-button" id="resetProgress">Reset my progress</button>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page-section hidden" id="settingsPage">
+            <header class="topbar">
+                <div>
+                    <button class="back-link" id="settingsBack">← Back to overview</button>
+                    <p class="eyebrow">PERSONALISE YOUR EXPERIENCE</p>
+                    <h1>Settings</h1>
+                    <p class="section-description">Make DigiMentor AI comfortable and accessible for you.</p>
+                </div>
+            </header>
+
+            <div class="settings-layout">
+
+                <section class="settings-card">
+                    <div class="settings-card-heading">
+                        <span class="settings-icon">◐</span>
+                        <div><h3>Appearance</h3><p>Choose how your workspace looks.</p></div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div><strong>Theme</strong><small>Choose your preferred display.</small></div>
+                        <select id="themeSelect" class="setting-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system">System default</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row setting-column">
+                        <div><strong>Colour palette</strong><small>Change the colours of your workspace, including backgrounds and accents.</small></div>
+                        <div class="palette-grid" id="paletteGrid">
+                            <button class="palette-option selected" data-palette="violet" aria-label="Violet palette"><span class="palette-swatch swatch-violet"></span><span>Violet</span></button>
+                            <button class="palette-option" data-palette="ocean" aria-label="Ocean palette"><span class="palette-swatch swatch-ocean"></span><span>Ocean</span></button>
+                            <button class="palette-option" data-palette="forest" aria-label="Forest palette"><span class="palette-swatch swatch-forest"></span><span>Forest</span></button>
+                            <button class="palette-option" data-palette="rose" aria-label="Rose palette"><span class="palette-swatch swatch-rose"></span><span>Rose</span></button>
+                            <button class="palette-option" data-palette="sunset" aria-label="Sunset palette"><span class="palette-swatch swatch-sunset"></span><span>Sunset</span></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-card">
+                    <div class="settings-card-heading">
+                        <span class="settings-icon">A</span>
+                        <div><h3>Text and readability</h3><p>Adjust text to make reading easier.</p></div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div><strong>Text size</strong><small>Increase or decrease the text throughout the website.</small></div>
+                        <div class="font-controls">
+                            <button id="fontDecrease" aria-label="Decrease text size">A−</button>
+                            <span id="fontSizeLabel">100%</span>
+                            <button id="fontIncrease" aria-label="Increase text size">A+</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row setting-column">
+                        <div><strong>Reading spacing</strong><small>Adjust the space between lines.</small></div>
+                        <select id="spacingSelect" class="setting-select">
+                            <option value="compact">Compact</option>
+                            <option value="normal" selected>Comfortable</option>
+                            <option value="relaxed">Relaxed</option>
+                            <option value="wide">Extra spacious</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="settings-card">
+                    <div class="settings-card-heading">
+                        <span class="settings-icon">◉</span>
+                        <div><h3>Accessibility</h3><p>Enable features that improve visual comfort.</p></div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div><strong>High contrast</strong><small>Increase contrast between text and backgrounds.</small></div>
+                        <label class="switch"><input type="checkbox" id="highContrast"><span class="switch-track"></span></label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div><strong>Reduced motion</strong><small>Reduce animations and movement.</small></div>
+                        <label class="switch"><input type="checkbox" id="reducedMotion"><span class="switch-track"></span></label>
+                    </div>
+                </section>
+
+                <section class="settings-card">
+                    <div class="settings-card-heading">
+                        <span class="settings-icon">ⓘ</span>
+                        <div><h3>About DigiMentor AI</h3><p>Your interactive digital marketing learning companion.</p></div>
+                    </div>
+                    <div class="about-details">
+                        <span>Application</span><strong>DigiMentor AI</strong>
+                        <span>Subject</span><strong>Digital Marketing</strong>
+                        <span>AI engine</span><strong>Local Ollama model</strong>
+                        <span>Version</span><strong>1.0</strong>
+                    </div>
+                </section>
+
+                <div class="settings-footer">
+                    <button class="secondary-button" id="resetSettings">Restore default settings</button>
+                    <span id="settingsSaved" role="status">Your preferences are saved automatically.</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+<div class="welcome-overlay hidden" id="welcomeOverlay">
+    <section class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <div class="welcome-mark">D</div>
+        <p class="welcome-eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+        <h2 id="welcomeTitle">Welcome to DigiMentor AI</h2>
+        <p class="welcome-description">Let's make your digital marketing learning experience personal. What should we call you?</p>
+        <label for="learnerNameInput">Your name</label>
+        <input id="learnerNameInput" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name">
+        <p class="welcome-error" id="welcomeError" role="alert"></p>
+        <button class="welcome-continue" id="welcomeContinue" type="button">Continue to DigiMentor <span aria-hidden="true">→</span></button>
+        <p class="welcome-note">Your profile is saved on this device.</p>
+    </section>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
