@@ -14,3 +14,5 @@ __pycache__/
 # Old development backups
 *.before-*
 app_gemini_backup.py
+
+app_ollama_backup.py
