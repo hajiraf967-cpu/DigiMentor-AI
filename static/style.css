@@ -2445,3 +2445,10 @@ body.dark-mode[data-palette] .welcome-banner {
         color-mix(in srgb, var(--primary) 65%, white)
     );
 }
+.creator-credit {
+    text-align: center;
+    padding: 18px 12px;
+    font-size: 13px;
+    color: var(--text-muted, #888);
+    opacity: 0.8;
+}
